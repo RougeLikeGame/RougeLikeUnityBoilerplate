@@ -91,6 +91,7 @@ public class PlayerHUD : MonoBehaviour
 
     private void UpdatePerception(Perception perception)
     {
+        Debug.Log("perception is " + perception.name + " and value is " + perception.value.ToString());
         Color c = perception.name switch
         {
             Perception.LevelName.Visible => visibleColor,
