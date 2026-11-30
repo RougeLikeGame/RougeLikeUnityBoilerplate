@@ -53,7 +53,7 @@ public abstract class EnemyBase : MonoBehaviour
     public bool FacingLocked { get; protected set; }
     public bool IsDead { get; private set; }
 
-    public bool IsStunned { get; private set; }
+    [SerializeField] public bool IsStunned = false;
     protected GameObject lastDamageSource;
 
     public event Action<string> OnStateChanged;

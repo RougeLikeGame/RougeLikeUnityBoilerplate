@@ -413,7 +413,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ceeb492647602584092d7d33151e07bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PathGrid
-  size: {x: 5, y: 5}
+  size: {x: 1, y: 1}
   cellSize: 0.5
   obstacleMask:
     serializedVersion: 2
@@ -1214,6 +1214,7 @@ GameObject:
   - component: {fileID: 495216902}
   - component: {fileID: 495216903}
   - component: {fileID: 495216904}
+  - component: {fileID: 495216905}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1629,6 +1630,31 @@ MonoBehaviour:
   InputSection: {fileID: 21895852}
   healAmount: 2
   healingWavePrefab: {fileID: 3165143174983390158, guid: 38afd9806d952474c870d9a70b15d1e1, type: 3}
+--- !u!114 &495216905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495216892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43cc2260d316440b7851ae3be8ec6e27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerParry
+  inputActions: {fileID: 0}
+  stats: {fileID: 495216893}
+  window: 0.18
+  missCooldown: 0.5
+  successCooldown: 0.1
+  lightGain: 3
+  hitStop: 0.08
+  windowPrefab: {fileID: 0}
+  successPrefab: {fileID: 0}
+  effectOffset: {x: 0, y: 0.45}
+  audioSource: {fileID: 0}
+  parryClip: {fileID: 0}
+  successClip: {fileID: 0}
 --- !u!1001 &528329793
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3832,6 +3858,18 @@ PrefabInstance:
       propertyPath: pathGrid
       value: 
       objectReference: {fileID: 85758740}
+    - target: {fileID: 8800661543546364273, guid: 267845e737ba94c3b8b69673bde9edcf, type: 3}
+      propertyPath: IsStunned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8800661543546364273, guid: 267845e737ba94c3b8b69673bde9edcf, type: 3}
+      propertyPath: moveSpeed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8800661543546364273, guid: 267845e737ba94c3b8b69673bde9edcf, type: 3}
+      propertyPath: detectRange
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8800661543546364273, guid: 267845e737ba94c3b8b69673bde9edcf, type: 3}
       propertyPath: gameManager
       value: 
