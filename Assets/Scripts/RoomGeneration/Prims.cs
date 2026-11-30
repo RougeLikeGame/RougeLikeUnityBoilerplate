@@ -70,11 +70,13 @@ namespace Game.RoomGeneration
             /// <summary>
             /// The walls of the cell.
             /// </summary>
+            [field: SerializeField]
             public Dictionary<WallDirection, bool> Walls { get; private set; }
-            
+
             /// <summary>
             /// The coordinate of the cell.
             /// </summary>
+            [field: SerializeField]
             public Vector2Int Coordinate { get; private set; }
 
             /// <summary>

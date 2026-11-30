@@ -11,24 +11,16 @@ namespace Game.RoomGeneration
     public sealed class RoomObject : MonoBehaviour
     {
         /// <summary>
-        /// Invoked when the player enters the room.
-        /// </summary>
-        public UnityEvent<RoomObject> OnPlayerEnter;
-
-        /// <summary>
-        /// Invoked when the player exits the room.
-        /// </summary>
-        public UnityEvent<RoomObject> OnPlayerExit;
-
-        /// <summary>
         /// The room data used to generate the room.
         /// </summary>
+        [field: SerializeField]
         public RoomData Data { get; private set; }
 
         /// <summary>
         /// The cell used to generate the room.
         /// </summary>
-        public Prims.Cell GenerationCell { get; private set; }
+        [field: SerializeField]
+        public Prims.Cell Cell { get; private set; }
 
         /// <summary>
         /// The walls of the room.
@@ -56,7 +48,7 @@ namespace Game.RoomGeneration
                     sprite.gameObject.SetActive(false);
             }
 
-            GenerationCell = cell;
+            Cell = cell;
             Data = data;
         }
     }
