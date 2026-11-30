@@ -30,6 +30,7 @@ namespace Game.RoomGeneration
         /// <summary>
         /// All active room tiles in the map layout.
         /// </summary>
+        [SerializeField]
         private Dictionary<Vector2Int, RoomLayoutTile> m_roomTiles = new();
 
         /// <summary>
@@ -61,11 +62,12 @@ namespace Game.RoomGeneration
             foreach (RoomObject room in rooms)
             {
                 RoomLayoutTile tile = Instantiate(m_tile, m_container);
+                Vector2 position = new(tileHalfSize - m_tileSize * (gridHalfSize - room.Cell.Coordinate.x), tileHalfSize - m_tileSize * (gridHalfSize - room.Cell.Coordinate.y));
 
                 tile.Initialize(MatchTileRule(room));
-                ((RectTransform)tile.transform).anchoredPosition = new(tileHalfSize - m_tileSize * (gridHalfSize - room.Cell.Coordinate.x), tileHalfSize - m_tileSize * (gridHalfSize - room.Cell.Coordinate.y));
+                ((RectTransform)tile.transform).anchoredPosition = position;
 
-                m_roomTiles.Add(room.Cell.Coordinate, tile);
+                m_roomTiles.Add(new(Mathf.FloorToInt(position.x / m_tileSize), Mathf.FloorToInt(position.y / m_tileSize)), tile);
             }
         }
 
@@ -81,8 +83,6 @@ namespace Game.RoomGeneration
                     return;
                 else if (m_targetTile != null)
                     m_targetTile.Highlight(false);
-
-                print("Hello?");
 
                 tile.Highlight(true);
                 m_targetTile = tile;
@@ -136,11 +136,11 @@ namespace Game.RoomGeneration
                 return;
 
             Vector2 playerMapPos = m_player.GetMapPosition();
-            Vector2Int coordinatePos = new Vector2Int(Mathf.FloorToInt(playerMapPos.x / m_tileSize), Mathf.FloorToInt(playerMapPos.y / m_tileSize));
-
-            print(coordinatePos);
+            Vector2Int coordinatePos = new(Mathf.FloorToInt(playerMapPos.x / m_tileSize), Mathf.FloorToInt(playerMapPos.y / m_tileSize));
 
             m_container.anchoredPosition = -playerMapPos;
+
+            SetTargetRoom(coordinatePos);
         }
     }
 }
