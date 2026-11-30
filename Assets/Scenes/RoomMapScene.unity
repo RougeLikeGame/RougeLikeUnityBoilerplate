@@ -606,6 +606,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0ca6e858657da4546b7e36ab1446412c, type: 2}
   m_tileSize: 64
   m_tile: {fileID: 7205386795782412094, guid: 5a0b9b12bbca7254498153370162f357, type: 3}
+  m_roomTiles: []
   m_container: {fileID: 632510087}
   m_player: {fileID: 1912579951}
 --- !u!114 &1838100311
@@ -780,11 +781,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8773493901196631428, guid: 5e4c6ab6ed9029e4696157076d1170a3, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 25
+      value: 12.5
       objectReference: {fileID: 0}
     - target: {fileID: 8773493901196631428, guid: 5e4c6ab6ed9029e4696157076d1170a3, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 25
+      value: 12.5
       objectReference: {fileID: 0}
     - target: {fileID: 8773493901196631428, guid: 5e4c6ab6ed9029e4696157076d1170a3, type: 3}
       propertyPath: m_LocalPosition.x
