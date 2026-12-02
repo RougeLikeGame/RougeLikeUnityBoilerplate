@@ -218,9 +218,6 @@ MonoBehaviour:
     value: {fileID: 7298498674491837258}
   - key: 2
     value: {fileID: 6306275692454829692}
-  m_cell:
-    <Walls>k__BackingField: []
-    State: 0
 --- !u!1 &2474079533842486205
 GameObject:
   m_ObjectHideFlags: 0
