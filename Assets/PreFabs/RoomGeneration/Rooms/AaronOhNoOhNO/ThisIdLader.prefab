@@ -1262,7 +1262,7 @@ Transform:
   m_GameObject: {fileID: 1639034052820679186}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.65, y: 0.98, z: 0}
+  m_LocalPosition: {x: -9.16, y: 0.98, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 160}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1335,7 +1335,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1639034052820679186}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1401,7 +1401,7 @@ Transform:
   m_GameObject: {fileID: 1762752940058874668}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.22, y: 0.98, z: 0}
+  m_LocalPosition: {x: 8.61, y: 0.98, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1474,7 +1474,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1762752940058874668}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1540,7 +1540,7 @@ Transform:
   m_GameObject: {fileID: 1763408507711892483}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.32, y: -3.9900002, z: 0}
+  m_LocalPosition: {x: -1.32, y: -4.83, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 7.9995995}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1613,7 +1613,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1763408507711892483}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1923,7 +1923,7 @@ Transform:
   m_GameObject: {fileID: 2574267356264215050}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.8399999, y: 6.27, z: 0}
+  m_LocalPosition: {x: 0.8399999, y: 6.91, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 7.9995995}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1996,7 +1996,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2574267356264215050}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -2079,9 +2079,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17e2fe3fed41ff5479c03e3943e1adcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  playerStats: {fileID: 8180035128673220648, guid: 6bd499a7ad0a588408be0ae8feff22f4, type: 3}
-  player: {fileID: 1611525246082258083, guid: 6bd499a7ad0a588408be0ae8feff22f4, type: 3}
-  pathGrid: {fileID: 8583269948242618363}
+  playerStats: {fileID: 0}
+  player: {fileID: 0}
+  pathGrid: {fileID: 0}
   spawnPoints:
   - {fileID: 3850903368576992396}
   - {fileID: 222512044247072449}
