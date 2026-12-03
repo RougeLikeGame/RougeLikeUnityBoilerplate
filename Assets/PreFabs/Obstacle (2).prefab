@@ -154,7 +154,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Breakable
   hitsToBreak: 2
   spriteRenderer: {fileID: 5959703675681185782}
-  brokenSprite: {fileID: 4803437276273785514, guid: 4c765d96c956a6641aa74980e485ab1b, type: 3}
+  brokenSprite: {fileID: -4497792387296075295, guid: 16d87931d857348ceb9fd4496747fc88, type: 3}
   blockingCollider: {fileID: 5860572854057968415}
   pathGrid: {fileID: 0}
   audioSource: {fileID: 0}
