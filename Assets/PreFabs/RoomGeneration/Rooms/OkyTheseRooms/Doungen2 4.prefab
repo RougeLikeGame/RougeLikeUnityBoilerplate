@@ -1959,8 +1959,17 @@ MonoBehaviour:
   - name: idk
     enemies:
     - prefab: {fileID: 1520774610902927515, guid: 6e1e616ddcbeb1941a89c8d98ea71c4a, type: 3}
-      count: 5
+      count: 2
+    - prefab: {fileID: 1520774610902927515, guid: de3ac45476712aa4789fc5bc7d8df532, type: 3}
+      count: 1
     delayBefore: 0
+  - name: idk
+    enemies:
+    - prefab: {fileID: 1520774610902927515, guid: de3ac45476712aa4789fc5bc7d8df532, type: 3}
+      count: 2
+    - prefab: {fileID: 1520774610902927515, guid: de3ac45476712aa4789fc5bc7d8df532, type: 3}
+      count: 1
+    delayBefore: 0.2
   startMode: 2
   minDistanceFromPlayer: 3
   spawnWarningTime: 0.8

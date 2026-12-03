@@ -14,6 +14,13 @@ public class Breakable : MonoBehaviour
     [SerializeField] private AudioClip hitClip;
     [SerializeField] private AudioClip breakClip;
 
+    [Header("drop")]
+    [Tooltip("what can drop when it breaks (e.g. the heart pickup prefab). leave empty for no drop.")]
+    [SerializeField] private GameObject dropPrefab;
+    [Tooltip("0 = never, 1 = always")]
+    [Range(0f, 1f)]
+    [SerializeField] private float dropChance = 0.25f;
+
     public bool IsBroken { get; private set; }
 
     private int hits;
@@ -32,7 +39,7 @@ public class Breakable : MonoBehaviour
         hits++;
         shake = 0.15f;
 
-        if(hits < hitsToBreak)
+        if (hits < hitsToBreak)
         {
             Play(hitClip);
             return true;
@@ -48,10 +55,11 @@ public class Breakable : MonoBehaviour
             else spriteRenderer.enabled = false;
         }
         if (pathGrid != null) pathGrid.Rebuild();
+        TryDrop();
         return true;
     }
 
-   private void Update()
+    private void Update()
     {
         if (spriteRenderer == null || shake <= 0f) return;
         shake -= Time.deltaTime;
@@ -60,10 +68,17 @@ public class Breakable : MonoBehaviour
         if (shake <= 0f) spriteRenderer.transform.localPosition = basePos;
     }
 
+    //rolls the drop chance and spawns the drop where this was.
+    //it goes under the same parent so it hides with the room
+    private void TryDrop()
+    {
+        if (dropPrefab == null || Random.value > dropChance) return;
+        Instantiate(dropPrefab, transform.position, Quaternion.identity, transform.parent);
+    }
+
     private void Play(AudioClip clip)
     {
         if (audioSource != null && clip != null) audioSource.PlayOneShot(clip);
     }
 
 }
-

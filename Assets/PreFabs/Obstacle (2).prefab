@@ -160,3 +160,5 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   hitClip: {fileID: 0}
   breakClip: {fileID: 0}
+  dropPrefab: {fileID: 1573680011058126208, guid: 9f3af243cad2de340b710f7cbd41e9a0, type: 3}
+  dropChance: 0.25

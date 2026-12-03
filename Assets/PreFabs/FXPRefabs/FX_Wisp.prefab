@@ -117,8 +117,8 @@ MonoBehaviour:
   lifeTime: 1.2
   drift: {x: 0, y: 1.2}
   randomDrift: 0.3
-  startScale: 0.8
-  endScale: 0.6
+  startScale: 1.2
+  endScale: 1
   color: {r: 1, g: 1, b: 1, a: 1}
   fadeOut: 0.5
   randomFlip: 1

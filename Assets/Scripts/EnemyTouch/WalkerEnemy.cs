@@ -41,6 +41,8 @@ public class WalkerEnemy : EnemyBase
     private int pathIndex;
     private float repathTimer;
     private Vector2 moveDir;
+    private Collider2D myCollider;
+    private Collider2D playerCollider;
 
     private static readonly string[] keys = { "Idle", "Walk", "Windup", "Attack", "Hurt", "Death" };
     public override string[] AnimationKeys => keys;
@@ -80,7 +82,7 @@ public class WalkerEnemy : EnemyBase
                 moveDir = ChaseDirection();
                 FaceDirection(moveDir);
                 CheckContactDamage();
-                if (cooldownTimer <= 0f && DistToPlayer <= bodyRadius + attackRange)
+                if (cooldownTimer <= 0f && GapToPlayer() <= attackRange)
                     Enter(State.Windup);
                 break;
 
@@ -89,7 +91,7 @@ public class WalkerEnemy : EnemyBase
                 break;
 
             case State.Attack:
-                if (!attackLanded && PlayerWithin(transform.position, bodyRadius + attackReach))
+                if (!attackLanded && GapToPlayer() <= attackReach)
                     attackLanded = DamagePlayer(attackDamage);
                 if (stateTimer <= 0f) Enter(State.Recover);
                 break;
@@ -183,6 +185,30 @@ public class WalkerEnemy : EnemyBase
         if (pathIndex >= path.Count) return DirToPlayer; //no path found: just try going straight
         Vector2 d = path[pathIndex] - pos;
         return d.sqrMagnitude > 0.0001f ? d.normalized : Vector2.zero;
+    }
+
+    //space between the walker's collider and the player's collider.
+    //the player is taller than wide, so measuring from the centres meant it could
+    //never get close enough to attack from above or below and just pushed instead
+    private float GapToPlayer()
+    {
+        if (player == null) return 9999f;
+        if (myCollider == null) myCollider = GetComponent<Collider2D>();
+        if (playerCollider == null || !playerCollider.transform.IsChildOf(player))
+            playerCollider = FindBodyCollider(player);
+
+        if (myCollider == null || playerCollider == null)
+            return DistToPlayer - bodyRadius - playerRadius; //old way if a collider is missing
+
+        return Physics2D.Distance(myCollider, playerCollider).distance; //goes below 0 when touching
+    }
+
+    //the player's solid collider, not the sword trigger
+    private static Collider2D FindBodyCollider(Transform t)
+    {
+        foreach (Collider2D c in t.GetComponentsInChildren<Collider2D>())
+            if (!c.isTrigger) return c;
+        return null;
     }
 
     private bool HasLineOfSight()
