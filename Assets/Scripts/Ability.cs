@@ -60,6 +60,16 @@ public class Ability : MonoBehaviour
             Cast(player);
         }
         InputSection.SetActive(false);
+        for (int i = startIndex; i < inputs.Length + startIndex; i++)
+        {
+            uiImagesTotal[i].enabled = false;
+            uiImagesTotal[i].sprite = inputs[j].image;
+            uiImagesTotal[i].color = Color.white;
+            uiImages[j] = uiImagesTotal[i];
+
+            j++;
+        }
+
         player.mana -= manaCost;
         player.move.speedMultiplier = oldMod;
     }
