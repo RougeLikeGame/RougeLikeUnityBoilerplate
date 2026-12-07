@@ -268,7 +268,7 @@ public class PlayerMovement : MonoBehaviour
         EnemyHealth enemy = collision.GetComponentInParent<EnemyHealth>();
         if (enemy != null && !enemies.Contains(collision.gameObject))
         {
-            enemy.TakeDamage(swordDamage * Blessings.SwordDamage); //blessing damage
+            enemy.TakeDamage(swordDamage * Blessings.SwordDamage, gameObject); //blessing damage. gameobject = it was the player
             enemies.Add(collision.gameObject);
         }
     }
@@ -287,15 +287,10 @@ public class PlayerMovement : MonoBehaviour
 
 
 
-
-
-
-
-
-
-
-
-/*using UnityEngine;
+/*using System.Collections.Generic;
+using System.Linq;
+//using UnityEditor.SceneManagement;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 
@@ -319,7 +314,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField, Range(0f, 0.5f)] private float stickDeadzone = 0.2f;
     [Header("Attack")]
     [Tooltip("How long the player has to wait between each attack")]
-    [SerializeField, Range(0f, 1.0f)] private float attackCooldown = 0.7f;
+    [SerializeField, Range(0f, 1.0f)] private float attackCooldown = 0.35f;
 
     [Header("Optional")]
     [Tooltip("Sprite to flip left/right based on movement. Leave empty to skip.")]
@@ -331,6 +326,9 @@ public class PlayerMovement : MonoBehaviour
     public Vector2 FacingDirection { get; private set; } = Vector2.down;
     public bool IsSprinting { get; private set; }
     public bool IsAttacking { get; private set; }
+    public float AttackReady01 => IsAttacking ? 0f : (Cooldown > 0f ? Mathf.Clamp01(attackTimer / Cooldown) : 1f);
+    //blessings can shorten the cooldown
+    private float Cooldown => attackCooldown * Blessings.AttackCooldown;
     public bool IsMoving => MoveInput.sqrMagnitude > 0.01f;
     public Vector2 CurrentVelocity => GetVelocity();
 
@@ -339,11 +337,11 @@ public class PlayerMovement : MonoBehaviour
         get => canMove;
         set => canMove = value;
     }
-
     public float attackDuration = 0.15f;
+    private float baseAttackDuration;
     public float swordDamage = 1f;
 
-    //Multiplier other systems can change e.g. slow when State Meter is low, or a hidden enemy is "attached"
+    //multiplier other systems can change e.g. slow when state meter is low, or a hidden enemy is "attached"
     [HideInInspector] public float speedMultiplier = 1f;
 
     private PlayerSpriteAnimator animator;
@@ -354,15 +352,16 @@ public class PlayerMovement : MonoBehaviour
     private InputAction attackAction;
     private bool createdActionsInCode;
     private float attackTimer = 0;
+    private List<GameObject> enemies = new List<GameObject>();
 
     private void Awake()
     {
-        //The boss is now found from what the sword hits.
+        //the boss is now found from what the sword hits.
         animator = GetComponent<PlayerSpriteAnimator>();
         rb = GetComponent<Rigidbody2D>();
         sword = GetComponentInChildren<BoxCollider2D>();
 
-        //Top-down setup: no gravity, no spinning when bumping walls.
+        //top-down setup: no gravity, no spinning when bumping walls.
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
@@ -373,11 +372,16 @@ public class PlayerMovement : MonoBehaviour
         SetUpInput();
     }
 
+    private void Start()
+    {
+        baseAttackDuration = attackDuration;
+    }
+
     private void SetUpInput()
     {
         if (inputActions != null)
         {
-            //Use the actions from the PlayerControls asset.
+            //use the actions from the playercontrols asset.
             moveAction = inputActions.FindAction("Player/Move", throwIfNotFound: true);
             sprintAction = inputActions.FindAction("Player/Sprint", throwIfNotFound: true);
             attackAction = inputActions.FindAction("Player/Attack", throwIfNotFound: true);
@@ -392,7 +396,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void CreateFallbackInputActions()
     {
-        //WASD, arrow keys, and gamepad left stick.
+        //wasd, arrow keys, and gamepad left stick.
         moveAction = new InputAction("Move", InputActionType.Value);
         moveAction.AddCompositeBinding("2DVector")
             .With("Up", "<Keyboard>/w")
@@ -401,13 +405,13 @@ public class PlayerMovement : MonoBehaviour
             .With("Right", "<Keyboard>/d");
         moveAction.AddBinding("<Gamepad>/leftStick");
 
-        //hold Left Shift, or press the left stick / left trigger on a gamepad.
+        //hold left shift, or press the left stick / left trigger on a gamepad.
         sprintAction = new InputAction("Sprint", InputActionType.Button);
         sprintAction.AddBinding("<Keyboard>/leftShift");
         sprintAction.AddBinding("<Gamepad>/leftStickPress");
         sprintAction.AddBinding("<Gamepad>/leftTrigger");
 
-        //F
+        //f
         attackAction = new InputAction("Attack", InputActionType.Button);
         attackAction.AddBinding("<Keyboard>/f");
     }
@@ -429,7 +433,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDestroy()
     {
-        //Only dispose actions this script created itself never the shared asset's actions
+        //only dispose actions this script created itself never the shared asset's actions
         if (createdActionsInCode)
         {
             moveAction?.Dispose();
@@ -440,17 +444,17 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        //Read input every frame.
+        //read input every frame.
         Vector2 raw = canMove ? moveAction.ReadValue<Vector2>() : Vector2.zero;
 
         attackTimer += Time.deltaTime;
 
-        bool canAttack = attackTimer >= attackCooldown;
+        bool canAttack = attackTimer >= Cooldown;
 
         if (raw.magnitude < stickDeadzone)
             raw = Vector2.zero;
 
-        //Clamp so diagonals (W + D) are the same speed as straight lines,
+        //clamp so diagonals (w + d) are the same speed as straight lines,
         //but a half-pushed stick still walks slower.
         MoveInput = Vector2.ClampMagnitude(raw, 1f);
 
@@ -460,6 +464,8 @@ public class PlayerMovement : MonoBehaviour
         {
             IsAttacking = true;
             attackTimer = 0f;
+            if (IsSprinting)
+                attackDuration *= (1 / animator.SprintFpsMultiplier);
         }
 
         if (IsMoving)
@@ -476,10 +482,12 @@ public class PlayerMovement : MonoBehaviour
                 attackTimer = 0;
                 IsAttacking = false;
                 sword.enabled = false;
+                enemies.Clear();
+                attackDuration = baseAttackDuration;
             }
         }
 
-        //Flip sprite left/right.
+        //flip sprite left/right.
         if (spriteRenderer != null && Mathf.Abs(MoveInput.x) > 0.01f)
             spriteRenderer.flipX = MoveInput.x < 0f;
     }
@@ -489,14 +497,14 @@ public class PlayerMovement : MonoBehaviour
         float speed = (IsSprinting ? sprintSpeed : walkSpeed) * speedMultiplier;
         Vector2 targetVelocity = MoveInput * speed;
 
-        //Speed up quickly when moving, slow down a bit softer when stopping.
+        //speed up quickly when moving, slow down a bit softer when stopping.
         float rate = IsMoving ? acceleration : deceleration;
         Vector2 newVelocity = Vector2.MoveTowards(GetVelocity(), targetVelocity, rate * Time.fixedDeltaTime);
 
         SetVelocity(newVelocity);
     }
 
-    //Instantly stops the player useful for knockback resets, cutscenes, etc.
+    //instantly stops the player useful for knockback resets, cutscenes, etc.
     public void StopImmediately()
     {
         SetVelocity(Vector2.zero);
@@ -527,32 +535,43 @@ public class PlayerMovement : MonoBehaviour
         if (!IsAttacking || !sword.IsTouching(collision)) return;
 
         Debug.Log("Enemy hit: " + collision.name);
-        //find the boss by its script instead of the "Boss" tag, so any collider on it (or its children) counts.
+        //find the boss by its script instead of the "boss" tag, so any collider on it (or its children) counts.
         ScarcityRemnant boss = collision.GetComponentInParent<ScarcityRemnant>();
-        if (boss != null)
+        if (boss != null && !enemies.Contains(collision.gameObject))
         {
-            boss.ReceiveAggression();
+            boss.ReceiveAggression(Blessings.FeedBoss); // some blessings make hits feed it more
+            enemies.Add(collision.gameObject);
             return;
         }
 
-        //it creates and other breakable objects/obstacles
+        //crates and other breakable obstacles.
         Breakable breakable = collision.GetComponentInParent<Breakable>();
-        if(breakable != null)
+        if (breakable != null && !enemies.Contains(collision.gameObject))
         {
             breakable.Hit();
+            enemies.Add(collision.gameObject);
             return;
         }
 
         //regular enemies take damage.
         EnemyHealth enemy = collision.GetComponentInParent<EnemyHealth>();
-        if (enemy != null)
-            enemy.TakeDamage(swordDamage);
+        if (enemy != null && !enemies.Contains(collision.gameObject))
+        {
+            enemy.TakeDamage(swordDamage * Blessings.SwordDamage); //blessing damage
+            enemies.Add(collision.gameObject);
+        }
     }
 
-}
+}*/
 
 
-*/
+
+
+
+
+
+
+
 
 
 
