@@ -4,9 +4,6 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-// "choose a blessing": shows 3 random cards after a room is cleared. the game pauses until you pick.
-// hook it up: on the room's enemyspawner, add to "on all cleared" > this object > blessingchoiceui.offer
-// this script also starts each level: it resets the run (first level only) and gives the start light.
 public class BlessingChoiceUI : MonoBehaviour
 {
     [System.Serializable]
@@ -113,7 +110,8 @@ public class BlessingChoiceUI : MonoBehaviour
 
     private void ApplyLevelStart()
     {
-        if (stats != null && Blessings.StartLight != 0f) stats.ChangeStateMeter(Blessings.StartLight);
+        //light carries over now and already has the blessing in it, so only add it if nothing carried over
+        if (stats != null && Blessings.StartLight != 0f && !RunStats.HasLight) stats.ChangeStateMeter(Blessings.StartLight);
         if (playerMovement != null) playerMovement.speedMultiplier = Blessings.MoveSpeed;
     }
 

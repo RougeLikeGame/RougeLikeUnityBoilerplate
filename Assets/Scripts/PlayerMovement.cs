@@ -79,6 +79,7 @@ public class PlayerMovement : MonoBehaviour
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 
         attackTimer = attackCooldown;
+        speedMultiplier = Blessings.MoveSpeed; //speed blessings carry over, even in scenes with no blessing ui
 
         SetUpInput();
     }
@@ -250,7 +251,7 @@ public class PlayerMovement : MonoBehaviour
         ScarcityRemnant boss = collision.GetComponentInParent<ScarcityRemnant>();
         if (boss != null && !enemies.Contains(collision.gameObject))
         {
-            boss.ReceiveAggression(Blessings.FeedBoss); // some blessings make hits feed it more
+            boss.ReceiveAggression(Blessings.FeedBoss); //some blessings make hits feed it more
             enemies.Add(collision.gameObject);
             return;
         }
@@ -274,8 +275,6 @@ public class PlayerMovement : MonoBehaviour
     }
 
 }
-
-
 
 
 

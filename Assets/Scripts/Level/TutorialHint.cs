@@ -2,9 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 
-// a tutorial sign. it fades in when the player walks into its area and out when they leave.
-// write keys as {move} {sprint} {attack} {interact} and they become the player's real keys
-// (so it's right after rebinding, and on other keyboard layouts).
 public class TutorialHint : MonoBehaviour
 {
     [SerializeField] private TMP_Text text;
@@ -58,7 +55,7 @@ public class TutorialHint : MonoBehaviour
     private string Fill(string s)
     {
         if (inputActions == null) return s;
-        foreach (string name in new[] { "Move", "Sprint", "Attack", "Interact" })
+        foreach (string name in new[] { "Move", "Sprint", "Attack", "Interact", "Parry" })
         {
             // works with {attack} or {Attack}
             string tag = "{" + name + "}";

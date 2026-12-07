@@ -44,6 +44,20 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] protected float calmFadeTime = 1f;
     [SerializeField] protected Color calmedColor = new Color(1f, 0.9f, 0.55f);
 
+    [Header("Player's light changes enemies")]
+    [Tooltip("low light = enemies are faster, hit harder and attack sooner. high light = the opposite. half light = normal")]
+    [SerializeField] protected bool scaleWithLight = true;
+    [Tooltip("how much faster/slower they move at empty/full light (0.25 = 25%)")]
+    [SerializeField, Range(0f, 1f)] protected float lightSpeedChange = 0.25f;
+    [Tooltip("how much faster/slower their timers run (wind-ups, cooldowns) at empty/full light")]
+    [SerializeField, Range(0f, 0.5f)] protected float lightTimingChange = 0.2f;
+    [Tooltip("how much more/less damage they do at empty/full light (0.5 = 1 becomes 1.5 or 0.5)")]
+    [SerializeField, Range(0f, 1f)] protected float lightDamageChange = 0.5f;
+    [Tooltip("tint when the player's light is low (hungry) and high (calm), so players can see the change")]
+    [SerializeField] protected Color hungryTint = new Color(1f, 0.55f, 0.5f);
+    [SerializeField] protected Color calmTint = new Color(0.8f, 0.9f, 1f);
+    [SerializeField, Range(0f, 1f)] protected float lightTintAmount = 0.35f;
+
     public abstract string AnimKey { get; }
     // all animation names this enemy uses (for the animator's "fill animation names" menu).
     public abstract string[] AnimationKeys { get; }
@@ -134,9 +148,19 @@ public abstract class EnemyBase : MonoBehaviour
         }
     }
 
+    //1 when the player's light is empty, 0 at half, -1 when full
+    public float Hunger
+    {
+        get
+        {
+            if (!scaleWithLight || playerStats == null) return 0f;
+            return Mathf.Clamp(1f - 2f * playerStats.StateMeter01, -1f, 1f);
+        }
+    }
+
     protected virtual void Update()
     {
-        stateTimer -= Time.deltaTime;
+        stateTimer -= Time.deltaTime * (1f + Hunger * lightTimingChange); //hungry enemies wind up and recover faster
         UpdateColor();
     }
 
@@ -173,6 +197,8 @@ public abstract class EnemyBase : MonoBehaviour
     // damages the player. returns true if it landed (not blocked by i-frames).
     protected bool DamagePlayer(float amount)
     {
+        //low light hits harder, high light softer. rounded to half hearts and never 0
+        if (amount > 0f) amount = Mathf.Max(0.5f, Mathf.Round(amount * (1f + Hunger * lightDamageChange) * 2f) / 2f);
         if (!CanTarget || playerStats.IsDead || playerStats.IsInvincible || amount <= 0f) return false;
 
         //the player can parry the hit
@@ -197,13 +223,13 @@ public abstract class EnemyBase : MonoBehaviour
         stunRoutine = StartCoroutine(Stun(stunDuration));
     }
 
-    private IEnumerator Stun(float duration) 
+    private IEnumerator Stun(float duration)
     {
         float elapsedTime = 0f;
         IsStunned = true;
 
         //it waits while the player is calming it
-        while (elapsedTime < duration || StunHeld) 
+        while (elapsedTime < duration || StunHeld)
         {
             elapsedTime += Time.deltaTime;
             yield return null;
@@ -233,6 +259,7 @@ public abstract class EnemyBase : MonoBehaviour
     //for dynamic bodies (walker).
     protected void SetVelocity(Vector2 v)
     {
+        v *= 1f + Hunger * lightSpeedChange; //hungry enemies are faster
         if (rb == null || rb.bodyType != RigidbodyType2D.Dynamic) return;
 #if UNITY_6000_0_OR_NEWER
         rb.linearVelocity = v;
@@ -275,8 +302,10 @@ public abstract class EnemyBase : MonoBehaviour
     {
         if (bodyRenderer == null) return;
 
-        Color c = Color.white;
-        if (IsStunned && !IsDead) c = Color.Lerp(Color.white, stunnedColor, 0.5f + 0.5f * Mathf.Sin(Time.time * 8f));
+        //red when the player's light is low, pale blue when it's high
+        float hunger = Hunger;
+        Color c = Color.Lerp(Color.white, hunger > 0f ? hungryTint : calmTint, Mathf.Abs(hunger) * lightTintAmount);
+        if (IsStunned && !IsDead) c = Color.Lerp(c, stunnedColor, 0.5f + 0.5f * Mathf.Sin(Time.time * 8f));
         if (blink && Mathf.FloorToInt(Time.time * 12f) % 2 == 0) c = windupColor;
         if (flashTimer > 0f)
         {
@@ -362,6 +391,9 @@ public abstract class EnemyBase : MonoBehaviour
 #endif
     }
 }
+
+
+
 
 
 

@@ -13,11 +13,13 @@ public class SceneExit : MonoBehaviour
     [SerializeField] private EnemySpawner needCleared;
 
     private bool leaving;
+    private PlayerStats player;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (leaving || other.GetComponentInParent<PlayerStats>() == null) return;
         if (needCleared != null && !needCleared.Cleared) return;
+        player = other.GetComponentInParent<PlayerStats>();
         StartCoroutine(Leave());
     }
 
@@ -35,6 +37,10 @@ public class SceneExit : MonoBehaviour
                 yield return null;
             }
         }
+        //give any light still waiting on the room, then save it for the next scene
+        GameManager gm = FindFirstObjectByType<GameManager>();
+        if (gm != null) gm.FinishRoom();
+        RunStats.SaveLight(player);
         SceneManager.LoadScene(sceneName);
     }
 }
