@@ -9,7 +9,8 @@ public class TutorialGoal : MonoBehaviour
         ComfortSouls,  //hold e on a lost soul
         Parry,         //parry a hit
         BreakObjects,  //break the breakables dragged in below
-        ClearSpawner   //calm or kill everything from the spawner dragged in below
+        ClearSpawner,  //calm or kill everything from the spawner dragged in below
+        CleanseCurses  //remove the shadow-bound curses dragged in below (ability 1)
     }
 
     [Header("Goal")]
@@ -20,6 +21,8 @@ public class TutorialGoal : MonoBehaviour
     [SerializeField] private Breakable[] breakables;
     [Tooltip("for clear spawner")]
     [SerializeField] private EnemySpawner spawner;
+    [Tooltip("for cleanse curses: the slowness / heart enemies in the room")]
+    [SerializeField] private ShadowBoundEnemy[] curses;
     [Tooltip("for parry. found automatically if empty")]
     [SerializeField] private PlayerParry parry;
 
@@ -86,6 +89,10 @@ public class TutorialGoal : MonoBehaviour
                 foreach (Breakable b in breakables) if (b == null || b.IsBroken) broken++;
                 return broken;
             case Goal.ClearSpawner: return spawner != null && spawner.Cleared ? 1 : 0;
+            case Goal.CleanseCurses:
+                int gone = 0;
+                foreach (ShadowBoundEnemy c in curses) if (c == null || !c.gameObject.activeInHierarchy) gone++;
+                return gone;
         }
         return 0;
     }
@@ -94,6 +101,7 @@ public class TutorialGoal : MonoBehaviour
     {
         if (goal == Goal.BreakObjects) return breakables != null ? breakables.Length : 0;
         if (goal == Goal.ClearSpawner) return 1;
+        if (goal == Goal.CleanseCurses) return curses != null ? curses.Length : 0;
         return Mathf.Max(1, count);
     }
 

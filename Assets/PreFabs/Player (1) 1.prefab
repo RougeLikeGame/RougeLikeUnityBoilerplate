@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5474868386012590218
 Transform:
   m_ObjectHideFlags: 0
@@ -1285,6 +1285,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   InputSection: {fileID: 0}
+  lightPerCleanse: 3
 --- !u!114 &5947058245096779507
 MonoBehaviour:
   m_ObjectHideFlags: 0

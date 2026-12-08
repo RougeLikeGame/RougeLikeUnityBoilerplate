@@ -55,12 +55,13 @@ public class TutorialHint : MonoBehaviour
     private string Fill(string s)
     {
         if (inputActions == null) return s;
-        foreach (string name in new[] { "Move", "Sprint", "Attack", "Interact", "Parry" })
+        foreach (string name in new[] { "Move", "Sprint", "Attack", "Interact", "Parry", "Ability 1", "Ability 2" })
         {
-            // works with {attack} or {Attack}
-            string tag = "{" + name + "}";
+            //works with {attack} or {Attack}. abilities are written {ability1} and {ability2}
+            string tag = "{" + name.Replace(" ", "") + "}";
             if (s.IndexOf(tag, System.StringComparison.OrdinalIgnoreCase) < 0) continue;
             InputAction a = inputActions.FindAction("Player/" + name, throwIfNotFound: false);
+            if (a == null) a = inputActions.FindAction(name, throwIfNotFound: false);
             string key = name == "Move" ? KeybindManager.MoveKeys(a) : KeybindManager.KeyName(a);
             s = System.Text.RegularExpressions.Regex.Replace(s, System.Text.RegularExpressions.Regex.Escape(tag),
                 "[" + key + "]", System.Text.RegularExpressions.RegexOptions.IgnoreCase);

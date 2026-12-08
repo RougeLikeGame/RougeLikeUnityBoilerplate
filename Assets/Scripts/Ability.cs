@@ -20,6 +20,14 @@ public class Ability : MonoBehaviour
 
     public IEnumerator SkillCheck(float duration, PlayerAbilities player)
     {
+        //with no combo ui set up in this scene, just cast it straight away
+        if (InputSection == null || inputs == null || inputs.Length == 0 || uiImagesTotal == null || uiImagesTotal.Length < inputs.Length)
+        {
+            Cast(player);
+            player.mana -= manaCost;
+            yield break;
+        }
+
         float oldMod = player.move.speedMultiplier;
         player.move.speedMultiplier = 0;
         float elapsed = 0;
@@ -46,7 +54,7 @@ public class Ability : MonoBehaviour
         {
 
             elapsed += Time.deltaTime;
-            cooldownBar.fillAmount = 1 - (elapsed / duration);
+            if (cooldownBar != null) cooldownBar.fillAmount = 1 - (elapsed / duration); //null check
             if (inputs[inputIndex].input.action.WasPressedThisFrame())
             {
                 uiImages[inputIndex].color = Color.gold;
