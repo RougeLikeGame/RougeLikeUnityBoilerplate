@@ -1582,7 +1582,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 700424582550590939, guid: c4a2a7e335771d248832a18c60b25b55, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1590,7 +1590,7 @@ SpriteRenderer:
   m_Size: {x: 6.4, y: 6.4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!114 &3812389214330038681
@@ -1605,6 +1605,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5a66fce3c8a3434096cc3121d9365ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.RoomGeneration.Room
+  <Data>k__BackingField: {fileID: 0}
+  <Cell>k__BackingField:
+    <Walls>k__BackingField: []
+    <Coordinate>k__BackingField: {x: 0, y: 0}
+    State: 0
   m_walls:
   - key: 0
     value: {fileID: 338094263253364265}
@@ -1974,13 +1979,15 @@ MonoBehaviour:
   - name: idk
     enemies:
     - prefab: {fileID: 1520774610902927515, guid: 6e1e616ddcbeb1941a89c8d98ea71c4a, type: 3}
-      count: 8
+      count: 4
     delayBefore: 0
   - name: idk
     enemies:
-    - prefab: {fileID: 7780575176335516857, guid: 312ff89a524174cc5a6eb8b7761c059c, type: 3}
+    - prefab: {fileID: 1520774610902927515, guid: 269e6b9a2b8d8b94e93e13d5ceb7508f, type: 3}
       count: 1
-    delayBefore: 0
+    - prefab: {fileID: 1520774610902927515, guid: de3ac45476712aa4789fc5bc7d8df532, type: 3}
+      count: 2
+    delayBefore: 0.34
   startMode: 2
   minDistanceFromPlayer: 3
   spawnWarningTime: 0.8

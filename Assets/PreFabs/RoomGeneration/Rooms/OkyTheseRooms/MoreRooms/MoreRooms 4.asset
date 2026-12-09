@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 742ed2c7b056b4246af6c6281dad5bf6, type: 3}
   m_Name: MoreRooms 4
   m_EditorClassIdentifier: Assembly-CSharp::Game.RoomGeneration.RoomData
-  <Weight>k__BackingField: 8
+  <Weight>k__BackingField: 9
   <RoomObject>k__BackingField: {fileID: 3812389214330038681, guid: ec5bba21fc0c4aa47b0493aca94b6acb, type: 3}
   <GenerateOnce>k__BackingField: 0

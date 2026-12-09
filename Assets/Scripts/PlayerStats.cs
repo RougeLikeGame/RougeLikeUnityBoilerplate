@@ -56,7 +56,7 @@ public class PlayerStats : MonoBehaviour
             {
                 perception.name = Perception.LevelName.Visible;
             }
-            if (stateMeter >= glimpsedThreshold)
+            else if (stateMeter >= glimpsedThreshold) //was "if", so visible was always overwritten
             {
                 perception.name = Perception.LevelName.Glimpsed;
             }
@@ -197,9 +197,6 @@ public struct Perception
     public LevelName name;
     public float value; // 0-1 
 }
-
-
-
 
 
 

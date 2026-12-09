@@ -52,7 +52,7 @@ public abstract class EnemyBase : MonoBehaviour
     [Tooltip("how much faster/slower their timers run (wind-ups, cooldowns) at empty/full light")]
     [SerializeField, Range(0f, 0.5f)] protected float lightTimingChange = 0.2f;
     [Tooltip("how much more/less damage they do at empty/full light (0.5 = 1 becomes 1.5 or 0.5)")]
-    [SerializeField, Range(0f, 1f)] protected float lightDamageChange = 0.5f;
+    [SerializeField, Range(0f, 1f)] protected float lightDamageChange = 0.25f;
     [Tooltip("tint when the player's light is low (hungry) and high (calm), so players can see the change")]
     [SerializeField] protected Color hungryTint = new Color(1f, 0.55f, 0.5f);
     [SerializeField] protected Color calmTint = new Color(0.8f, 0.9f, 1f);
@@ -363,7 +363,7 @@ public abstract class EnemyBase : MonoBehaviour
         else return; //traps, debug keys and the boss win don't change light
 
         if (gameManager == null) gameManager = FindFirstObjectByType<GameManager>();
-        if (gameManager != null) gameManager.ChangeState(src); //added up and given when the room is done
+        if (gameManager != null) gameManager.ChangeState(src);
         else if (playerStats != null) playerStats.ChangeStateMeter((int)src); //no game manager: right away
     }
 

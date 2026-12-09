@@ -32,7 +32,8 @@ namespace Game.RoomGeneration
         /// <summary>
         /// The image of the tile.
         /// </summary>
-        private Image m_image;
+        private Image m_image => m_imageCache != null ? m_imageCache : (m_imageCache = GetComponent<Image>());
+        private Image m_imageCache; //found on first use, so it works even before awake (map made while hidden)
 
         /// <summary>
         /// The state of the tile.
@@ -81,7 +82,6 @@ namespace Game.RoomGeneration
 
         private void Awake()
         {
-            m_image = GetComponent<Image>();
             m_image.color = m_stateColors.GetValueOrDefault(m_state);
         }
     }

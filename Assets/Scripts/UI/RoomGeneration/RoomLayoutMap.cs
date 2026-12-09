@@ -50,6 +50,9 @@ namespace Game.RoomGeneration
         //grid size from the last layout, so a cell can be turned into its tile
         private int m_gridSize;
 
+        //true once the level director moves the map (FocusRoom), so the marker code below stops fighting it
+        private bool m_drivenByRooms;
+
         /// <summary>
         /// Generates a map layout based on a list of cells.
         /// </summary>
@@ -110,7 +113,7 @@ namespace Game.RoomGeneration
             foreach (RoomLayoutTileRule rule in m_rules)
             {
                 bool isMatch = true;
-                if (rule == null || rule.RequiredWalls == null) continue; 
+                if (rule == null || rule.RequiredWalls == null) continue;
 
                 foreach (Prims.Cell.WallDirection key in cell.Walls.Keys)
                     if (cell.Walls.GetValueOrDefault(key) != rule.RequiredWalls.GetValueOrDefault(key))
@@ -150,6 +153,7 @@ namespace Game.RoomGeneration
         //added: centres the map on a room and highlights it
         public void FocusRoom(Vector2Int cellCoordinate)
         {
+            m_drivenByRooms = true;
             Vector2 position = TilePosition(cellCoordinate);
             m_container.anchoredPosition = -position;
             SetTargetRoom(TileKey(position));
@@ -192,7 +196,8 @@ namespace Game.RoomGeneration
 
         private void Update()
         {
-            if (m_player == null)
+            //the marker needs a player to follow. in the level, the level director moves the map instead
+            if (m_player == null || !m_player.HasPlayer || m_drivenByRooms)
                 return;
 
             Vector2 playerMapPos = m_player.GetMapPosition();
@@ -204,10 +209,6 @@ namespace Game.RoomGeneration
         }
     }
 }
-
-
-
-
 
 
 

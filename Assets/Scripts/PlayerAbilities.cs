@@ -6,7 +6,7 @@ public class PlayerAbilities : MonoBehaviour
     [SerializeField] Ability[] abilities;
     public float mana = 100f;
     float maxMana = 100f;
-    float soulFrequency = 10f;
+    float soulFrequency = 5f;
     [SerializeField] InputActionAsset inputActions;
     InputAction ability1Action, ability2Action;
     public PlayerStats stats;

@@ -94,7 +94,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7344504310161536643
 RectTransform:
   m_ObjectHideFlags: 0
@@ -306,7 +306,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4978724882766394102
 RectTransform:
   m_ObjectHideFlags: 0
@@ -580,7 +580,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2659866272534327764
 RectTransform:
   m_ObjectHideFlags: 0
@@ -831,7 +831,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -89.06067, y: 0, z: -114.865746, w: 0}
+  m_margin: {x: -195.82199, y: 0, z: -165.10641, w: -31.400436}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -962,7 +962,15 @@ MonoBehaviour:
   phaseText: {fileID: 2349312540677484848}
   stateText: {fileID: 2184328524262962423}
   bossName: The first Trial the Scarcity Remnant
+  hint: hits feed it, kindness starves it
   winMessage: 'Scarcity transformed ito abundance. '
+  showDebugText: 0
+  barSize: {x: 900, y: 56}
+  nameFontSize: 40
+  fillSpeed: 6
+  changeFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashTime: 0.15
+  trackColor: {r: 0.08, g: 0.06, b: 0.1, a: 0.9}
   weakenedColor: {r: 0.75, g: 0, b: 65, a: 0.45}
   stableColor: {r: 0.8, g: 0.45, b: 0.15, a: 1}
   ravenousColor: {r: 0.6, g: 0.08, b: 0.08, a: 1}
@@ -984,7 +992,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3456769331073586703
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1078,8 +1086,8 @@ RectTransform:
   - {fileID: 6541052773956415156}
   m_Father: {fileID: 7296902824691899400}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -539, y: -441}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 1, y: 1}

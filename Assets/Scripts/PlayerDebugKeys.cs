@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-//Debug keys for testing PlayerStats
+//Debug keys for testing PlayerStats (hold alt / option)
 //1 = State Meter -1 2 = State Meter +10
 //3 = Take 1 damage  4 = Heal 1
 //5 = Kill player
@@ -27,6 +27,8 @@ public class PlayerDebugKeys : MonoBehaviour
 
         Keyboard kb = Keyboard.current;
         if (kb == null) return;
+        //hold alt (option on mac) so these don't clash with abilities on 1 and 2
+        if (!kb.leftAltKey.isPressed && !kb.rightAltKey.isPressed) return;
 
         if (kb.digit1Key.wasPressedThisFrame) stats.ChangeStateMeter(-stateMeterStep);
         if (kb.digit2Key.wasPressedThisFrame) stats.ChangeStateMeter(stateMeterStep);

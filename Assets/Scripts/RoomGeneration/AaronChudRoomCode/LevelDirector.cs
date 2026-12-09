@@ -25,6 +25,14 @@ public class LevelDirector : MonoBehaviour
     [Tooltip("Every other room is picked from here, using each RoomData's Weight.")]
     [SerializeField] private List<RoomData> rooms = new List<RoomData>();
 
+    [Header("Curses (slowness and heart enemies)")]
+    [Tooltip("curse prefabs that can show up in normal rooms (Slowness Enemy, healthEnemy)")]
+    [SerializeField] private List<GameObject> cursePrefabs = new List<GameObject>();
+    [Tooltip("chance that a normal room gets a curse (0.3 = about 1 in 3 rooms)")]
+    [SerializeField, Range(0f, 1f)] private float curseChance = 0.3f;
+    [Tooltip("curses stay at least this far from the room's edges")]
+    [SerializeField] private float curseEdgeMargin = 3f;
+
     [Header("Seed")]
     [Tooltip("On = a new layout every run. Off = always use Fixed Seed (good for testing).")]
     [SerializeField] private bool randomSeed = true;
@@ -94,6 +102,7 @@ public class LevelDirector : MonoBehaviour
 
         //pick and place a room for every cell
         var pool = new List<RoomData>(rooms);
+        var curseRng = new System.Random(Seed + 1); //own random so curses don't change the layout
         foreach (Prims.Cell cell in cells)
         {
             RoomData data;
@@ -103,6 +112,7 @@ public class LevelDirector : MonoBehaviour
 
             GeneratedRoom room = Place(data, cell, cell == startCell ? RoomKind.Start : cell == bossCell ? RoomKind.Boss : RoomKind.Normal);
             if (room != null) roomsByCell[cell.Coordinate] = room;
+            if (room != null && cell != startCell && cell != bossCell) MaybeAddCurse(room, curseRng);
         }
 
         //start in the start room
@@ -160,6 +170,21 @@ public class LevelDirector : MonoBehaviour
         return room;
     }
 
+    //some normal rooms get one curse. it's made inside the room so it hides with it,
+    //and the curse only takes effect while you're in that room
+    private void MaybeAddCurse(GeneratedRoom room, System.Random rng)
+    {
+        if (cursePrefabs == null || cursePrefabs.Count == 0) return;
+        if (rng.NextDouble() >= curseChance) return;
+        GameObject prefab = cursePrefabs[rng.Next(cursePrefabs.Count)];
+        if (prefab == null) return;
+
+        float halfW = Mathf.Max(0f, roomWidth / 2f - curseEdgeMargin);
+        float halfH = Mathf.Max(0f, roomHeight / 2f - curseEdgeMargin);
+        Vector3 pos = room.Center + new Vector3((float)(rng.NextDouble() * 2 - 1) * halfW, (float)(rng.NextDouble() * 2 - 1) * halfH, 0f);
+        Instantiate(prefab, pos, Quaternion.identity, room.transform);
+    }
+
     //called by a doorway when the player walks through it
     public void LeaveRoom(GeneratedRoom from, Prims.Cell.WallDirection side)
     {
@@ -170,6 +195,12 @@ public class LevelDirector : MonoBehaviour
         leavingRoom = from;
         next.SetActive(true);
         Teleport(next.EntryPoint(Prims.Cell.FlipDirection(side)));
+
+        //curses come with you into the next room, so leaving doesn't get rid of them.
+        //only cleansing touch (ability 1) does
+        foreach (ShadowBoundEnemy curse in from.GetComponentsInChildren<ShadowBoundEnemy>())
+            if (curse.FollowsAcrossRooms) curse.FollowIntoRoom(next.transform, player.position, next.Center);
+
         CurrentRoom = next;
         cameraGoal = CameraSpot(next);
         if (cameraSpeed <= 0f) FinishMove();
@@ -285,6 +316,9 @@ public class LevelDirector : MonoBehaviour
 }
 
 public enum RoomKind { Normal, Start, Boss }
+
+
+
 
 
 

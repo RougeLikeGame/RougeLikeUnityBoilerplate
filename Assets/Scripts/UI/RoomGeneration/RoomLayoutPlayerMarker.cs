@@ -40,8 +40,12 @@ namespace Game.RoomGeneration
         /// <returns>The marker's map position.</returns>
         public Vector2 GetMapPosition()
         {
+            if (m_playerTransform == null) return Vector2.zero; //no player dragged in
             return new(m_playerTransform.position.x * m_xScale, m_playerTransform.position.y * m_yScale);
         }
+
+        //false when no player transform is dragged in
+        public bool HasPlayer => m_playerTransform != null;
 
         private void Start()
         {
@@ -49,8 +53,6 @@ namespace Game.RoomGeneration
         }
     }
 }
-
-
 
 
 

@@ -17,6 +17,13 @@ public class healthEnemy : ShadowBoundEnemy
 
     void Awake()
     {
+        //a curse sitting inside the player prefab would curse you all game, so switch it off
+        if (GetComponentInParent<PlayerStats>() != null)
+        {
+            Debug.LogWarning($"{name} is inside the player. delete it from the player prefab, curses go in rooms.", this);
+            gameObject.SetActive(false);
+            return;
+        }
         //spawned from a prefab: find the player ourselves
         if (player == null) player = FindFirstObjectByType<PlayerStats>();
     }
@@ -28,11 +35,12 @@ public class healthEnemy : ShadowBoundEnemy
     }
 
     void OnEnable() { if (started) ApplyCurse(); } //came back into its room
-    void OnDisable() { LiftCurse(); }               //left its room, or it was removed
+    void OnDisable() { LiftCurse(); } //left its room, or it was removed
 
     //Update is called once per frame
     void Update()
     {
+        FollowPlayer(player, dying); //drift after the player
         if (player == null || sprite == null || dying) return;
         if (player.CurrentPerception.name == Perception.LevelName.Unseen)
         {
@@ -57,6 +65,8 @@ public class healthEnemy : ShadowBoundEnemy
         if (player != null) player.SetMaxHealth(player.MaxHealth + taken);
         taken = 0f;
     }
+
+    public override bool IsCleansed => dying;
 
     public override void Die()
     {
@@ -90,8 +100,6 @@ public class healthEnemy : ShadowBoundEnemy
         GameObject.Destroy(this.gameObject);
     }
 }
-
-
 
 
 
