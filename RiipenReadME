@@ -1,0 +1,142 @@
+# ASCENDANT
+
+A 2D top-down action roguelike prototype where the final boss **feeds on every hit** and is only beaten by **helping**. Built in Unity 6 for GPR340 (AI for Games) at Champlain College, for a client brief through Riipen.
+
+- **Play it (WebGL):** https://aaronninja1.itch.io/ascendant
+- **Team:** Aaron Archambault, Ethan Matte, Colin Skaarup, Charlotte Peterson, Joshua Mathieson
+## What's in the prototype
+
+| System | AI technique | Main scripts |
+| --- | --- | --- |
+| Signature boss, the Scarcity Remnant | Finite state machine (16 states) driven by a hunger value the player changes | `Assets/Scripts/Boss/ScarcityRemnant.cs` |
+| Walker, Burrower, Sky Diver | One FSM each on a shared base class; the Walker uses A* | `Assets/Scripts/EnemyTouch/` |
+| Pathfinding | Grid A* with an octile heuristic, binary heap and path smoothing | `Assets/Scripts/EnemyTouch/PathGrid.cs` |
+| Player state ("Your Light") | State meter with Unseen / Glimpsed / Visible perception thresholds | `Assets/Scripts/PlayerStats.cs`, `GameManager.cs` |
+| Enemy scaling | Enemy speed, timing and damage scale with the player's Light | `Assets/Scripts/EnemyTouch/EnemyBase.cs` |
+| Calming enemies | Parry stuns, hold Interact to calm instead of kill | `Assets/Scripts/EnemyTouch/EnemyCalm.cs` |
+| Status enemies (curses) | Slowness and heart curses that follow the player until cleansed | `ShadowBoundEnemy.cs`, `SlownessEnemy.cs`, `healthEnemy.cs` |
+| Friendly NPCs | FSM: Idle, Patrolling, Following, Fleeing | `NPC_Branch` (`Assets/Scripts/NPCS/`) |
+| Room generation | Prim's algorithm on a grid, weighted room picks, BFS for the boss room | `Assets/Scripts/RoomGeneration/` |
+| Mini-map | Built from the same grid, reveals rooms as you reach them | `Assets/Scripts/UI/RoomGeneration/` |
+
+## Requirements
+
+- **Unity 6000.6.2f1** (the version is pinned in `ProjectSettings/ProjectVersion.txt`; open it with that exact version from Unity Hub)
+- **Web Build Support** module installed for that editor version, if you want to make a WebGL build
+- Git, and about 2 GB of disk space for the project and Library folder
+
+### Unity packages (installed automatically from `Packages/manifest.json`)
+
+| Package | Version | Used for |
+| --- | --- | --- |
+| Input System | 1.20.1 | All player input, rebinding (`Assets/Scripts/PlayerControls.inputactions`) |
+| 2D feature set | 2.0.2 | Sprites, Tilemaps, 2D physics, Sprite animation |
+| uGUI + TextMeshPro | 2.6.0 | HUD, menus, prompts |
+| Visual Scripting | 1.9.12 | Not used for logic, but some scripts import its namespace, so keep it installed |
+| Timeline | 6.6.0 | Installed by the template |
+| AI Navigation | 2.0.14 | Installed, not used (pathfinding is our own A*) |
+
+No other plugins or external libraries are needed. Third-party art and audio keep their own licenses (see Credits).
+
+## Getting the project
+
+```bash
+git clone https://github.com/RougeLikeGame/RougeLikeUnityBoilerplate.git
+cd RougeLikeUnityBoilerplate
+git checkout "BuildTutorial+MiniMap+StandEnemy" au
+```
+
+Open Unity Hub → **Add project from disk** → select the folder → open with **6000.6.2f1**. The first import takes a few minutes while Unity builds the Library folder.
+
+## Running the prototype in the editor
+
+1. Open `Assets/Scenes/MainMenu.unity`.
+2. Press **Play**.
+
+The game runs through these scenes:
+
+| Order | Scene | What happens |
+| --- | --- | --- |
+| 1 | `MainMenu` | Start, settings, key rebinding |
+| 2 | `TheRealTutoral` | Tutorial rooms; each door opens after its lesson (move, attack, parry, calm, abilities) |
+| 3 | `AARoomGenerationTestinh` | The generated dungeon, with the mini-map; the exit leads to the boss |
+| 4 | `EnemyTestScene` | The Scarcity Remnant boss fight and the ending screen |
+
+You can also open any of those scenes directly and press Play to test just that part. Light and blessings carry between scenes through the static `RunStats` class; starting from a later scene uses default values.
+
+### Controls
+
+| Action | Keyboard | Gamepad |
+| --- | --- | --- |
+| Move | W A S D | Left stick |
+| Sprint | Left Shift | Left stick press or left trigger |
+| Attack | F | |
+| Parry | Q / right mouse button | |
+| Interact, calm, comfort (hold) | E | South button (A / Cross) |
+| Ability 1: Cleansing Touch | 1 or F1 | Left shoulder |
+| Ability 2: Healing Wave | 2 or F2 | Right shoulder |
+| Bigger mini-map (hold) | Tab | |
+| Pause | P or Esc | |
+
+Keys can be rebound from the Settings menu. In a browser, Esc may leave fullscreen instead of pausing, so use P.
+
+### Debug keys (editor and Development Builds only)
+
+| Script | Keys | Effect |
+| --- | --- | --- |
+| `PlayerDebugKeys` | hold Alt / Option + 1–5 | Light −10, Light +10, take 1 damage, heal 1, kill the player |
+| `BossDebugKeys` | number keys (see the script) | Feed / starve the boss and other boss tests |
+| `EnemyDebugKeys` | number keys (see the script) | Enemy tests |
+
+## Building
+
+### WebGL (what is on itch.io)
+
+1. **File → Build Profiles → Web**, then **Switch Platform**.
+2. Check the scene list contains, in order: `MainMenu`, `TheRealTutoral`, `AARoomGenerationTestinh`, `EnemyTestScene`. Untick the test scenes you don't want in the build.
+3. **Player Settings → Publishing Settings:** Compression Format **Brotli** or **Gzip**, with **Decompression Fallback** ticked (needed for itch.io). The project already uses Brotli + fallback.
+4. **Player Settings → Product Name:** set to `ASCENDANT`, so the loading screen and browser tab show the right name.
+5. **Build**, then zip the *contents* of the output folder (with `index.html` at the top of the zip) and upload it to itch.io as an HTML project, 960 × 600 viewport.
+
+### Desktop
+
+Same steps with the **Windows**, **macOS** or **Linux** build profile. No extra settings are needed.
+
+## Project layout
+
+```
+Assets/
+  Scenes/                 the 4 game scenes above, plus test scenes
+  PreFabs/                player, enemies, boss, rooms (RoomGeneration/Rooms/), UI
+  Scripts/
+    Boss/                 ScarcityRemnant FSM, lost souls, boss feedback, debug keys
+    EnemyTouch/           EnemyBase, Walker, Burrower, Sky Diver, PathGrid (A*), spawner, calming
+    RoomGeneration/       Prim's maze, room data, LevelDirector (room placement, doors, curses)
+    UI/                   HUD, boss bar, mini-map
+    Level/                tutorial goals and hints, scene exits
+    Blessing/             blessing choices that carry between scenes
+    FX/                   death and calm effects, stains
+    MainMenu&Menus/       main menu, pause menu, settings, key rebinding
+    PlayerControls.inputactions
+docs/PROJECT_PLAN.md      client brief, scope, roles, risks, PoC result, release notes
+```
+
+## Tuning the AI
+
+Most numbers are on the components in the Inspector, so they can be changed without code:
+
+- **Boss** (`ScarcityRemnant`): hunger per hit and per comfort, phase thresholds (Weakened below 30, Ravenous above 70), cooldowns, minimum telegraph time (0.6 s).
+- **Enemies** (`EnemyBase` and each enemy): detect and lose ranges, wind-up and telegraph times, how much Light changes their speed, timing and damage.
+- **Pathfinding** (`PathGrid`): grid size, cell size (0.5), agent radius, search cap (4,000 cells). The Walker re-plans every 0.35 s.
+- **Rooms** (`LevelDirector`, room `EnemySpawner`s): grid size, room weights, curse chance, enemies per wave, max alive.
+
+## Known issues
+
+- In the browser, Esc may leave fullscreen instead of pausing. Use P.
+- The boss does not path around large rocks.
+- Burrowers and Sky Divers ignore obstacles on purpose (they travel under and over them).
+- Friendly NPC states are set in the Inspector; they don't switch on their own yet.
+
+## Credits and license
+
+Code written for this prototype is released under the MIT License, per the client brief. The ASCENDANT title, world, story and creator-provided material belong to the client and are **not** covered by the MIT License. Third-party art, audio and packages keep their own license
